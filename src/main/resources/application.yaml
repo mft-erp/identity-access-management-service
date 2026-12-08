@@ -33,7 +33,27 @@ spring:
     servlet:
       content-type: text/html
 
+# ==================== MANAGEMENT (ACTUATOR) ====================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,httpexchanges
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      status:
+        http-mapping:
+          down: 503
+  info:
+    env:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
 
 # ==================== SERVER ====================
 server:
-  port: 8080
+  port: 8087
